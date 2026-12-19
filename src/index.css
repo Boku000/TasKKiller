@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page: 245 248 247;
+    --surface: 255 255 255;
+    --muted: 236 241 240;
+    --accent-muted: 209 242 234;
+    --row: 228 236 234;
+    --primary: 23 33 32;
+    --secondary: 96 112 109;
+  }
+
+  :root[data-theme='dark'] {
+    --page: 16 22 22;
+    --surface: 28 36 36;
+    --muted: 38 48 48;
+    --accent-muted: 30 61 56;
+    --row: 44 56 56;
+    --primary: 237 243 242;
+    --secondary: 148 163 160;
+  }
+
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-[rgb(var(--page))] text-[rgb(var(--primary))];
+  }
+}
+
+@layer utilities {
+  .bg-page { background-color: rgb(var(--page)); }
+  .bg-surface { background-color: rgb(var(--surface)); }
+  .bg-muted { background-color: rgb(var(--muted)); }
+  .bg-accent-muted { background-color: rgb(var(--accent-muted)); }
+  .border-row { border-color: rgb(var(--row)); }
+  .text-primary { color: rgb(var(--primary)); }
+  .text-secondary { color: rgb(var(--secondary)); }
+  .stroke-accent-muted { stroke: rgb(var(--accent-muted)); }
+  .stroke-accent { stroke: rgb(var(--accent)); }
+
+  .bg-accent {
+    background-color: rgb(13 148 136);
+  }
+  :root[data-theme='dark'] .bg-accent {
+    background-color: rgb(45 212 191);
+  }
+  .text-accent {
+    color: rgb(13 148 136);
+  }
+  :root[data-theme='dark'] .text-accent {
+    color: rgb(45 212 191);
+  }
+  .hover\:text-accent:hover {
+    color: rgb(13 148 136);
+  }
+  :root[data-theme='dark'] .hover\:text-accent:hover {
+    color: rgb(45 212 191);
+  }
+  .ring-accent {
+    --tw-ring-color: rgb(13 148 136);
+  }
+  :root[data-theme='dark'] .ring-accent {
+    --tw-ring-color: rgb(45 212 191);
+  }
+  .border-accent {
+    border-color: rgb(13 148 136);
+  }
+  :root[data-theme='dark'] .border-accent {
+    border-color: rgb(45 212 191);
+  }
+  .focus\:ring-accent\/40:focus {
+    --tw-ring-color: rgb(13 148 136 / 0.4);
+  }
+  .focus\:border-accent:focus {
+    border-color: rgb(13 148 136);
+  }
+  :root[data-theme='dark'] .focus\:border-accent:focus {
+    border-color: rgb(45 212 191);
+  }
+  .focus\:ring-accent\/30:focus {
+    --tw-ring-color: rgb(13 148 136 / 0.3);
+  }
+  .text-warning {
+    color: rgb(217 119 6);
+  }
+  :root[data-theme='dark'] .text-warning {
+    color: rgb(251 191 36);
+  }
+  .text-danger {
+    color: rgb(220 38 38);
+  }
+  :root[data-theme='dark'] .text-danger {
+    color: rgb(248 113 113);
+  }
+  .hover\:bg-danger-muted:hover {
+    background-color: rgb(254 226 226);
+  }
+  :root[data-theme='dark'] .hover\:bg-danger-muted:hover {
+    background-color: rgb(69 26 26 / 0.6);
+  }
+}
